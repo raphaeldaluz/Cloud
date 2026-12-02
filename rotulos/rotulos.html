@@ -62,7 +62,8 @@
   .fields { margin-top: auto; padding-bottom: 1.6mm; display: flex; flex-direction: column; gap: 1mm; }
   .frow { display: flex; gap: 2.4mm; }
   .field { flex: 1; display: flex; align-items: flex-end; gap: 1mm; font-size: 6.8pt; font-weight: 700; color: #44403c; white-space: nowrap; }
-  .field.lote { flex: .62; }
+  .field.lote { flex: .78; }
+  .field .line b { position: absolute; left: 0; right: 0; bottom: .45mm; text-align: center; font-size: 7.6pt; font-weight: 700; color: #1c1917; letter-spacing: .01em; }
   .field .line { flex: 1; border-bottom: 0.25mm solid #78716c; height: 6mm; position: relative; }
   .field .line i { position: absolute; bottom: .1mm; font-style: normal; font-weight: 400; color: #a8a29e; font-size: 8pt; }
   .field .line i:nth-child(1) { left: 27%; }
@@ -149,19 +150,27 @@ const PROD = {
 };
 
 /* ===== LISTA DE RÓTULOS (um item = um rótulo) ===== */
+/* [produto, quantidade, unidade, data de fabricação] — validade = fabricação + VALIDADE_MESES */
+const VALIDADE_MESES = 6;
 const ROTULOS = [
-  ['caranguejo', 580, 'g'], ['caranguejo', 207, 'g'], ['caranguejo', 550, 'g'],
-  ['acai', 1, 'L'], ['acai', 1, 'L'], ['acai', 1, 'L'],
-  ['tucupi', 1, 'L'], ['tucupi', 1, 'L'],
-  ['jambu', 294, 'g'], ['jambu', 285, 'g'], ['jambu', 326, 'g'], ['jambu', 361, 'g'],
-  ['jambu', 380, 'g'], ['jambu', 340, 'g'], ['jambu', 413, 'g'],
+  ['caranguejo', 580, 'g', '24/11/2026'], ['caranguejo', 207, 'g', '25/11/2026'], ['caranguejo', 550, 'g', '26/11/2026'],
+  ['acai', 1, 'L', '27/11/2026'], ['acai', 1, 'L', '28/11/2026'], ['acai', 1, 'L', '29/11/2026'],
+  ['tucupi', 1, 'L', '22/11/2026'], ['tucupi', 1, 'L', '23/11/2026'],
+  ['jambu', 294, 'g', '25/11/2026'], ['jambu', 285, 'g', '26/11/2026'], ['jambu', 326, 'g', '26/11/2026'],
+  ['jambu', 361, 'g', '27/11/2026'], ['jambu', 380, 'g', '28/11/2026'], ['jambu', 340, 'g', '29/11/2026'],
+  ['jambu', 413, 'g', '30/11/2026'],
 ];
 
 /* ===== GRADE A4: 2 colunas x 4 linhas ===== */
 const GRID = { top: 13.1, left: 4.65, w: 99.1, h: 67.7, gapX: 2.5, gapY: 0, cols: 2, rows: 4 };
 
-const DATA = '<span class="line"><i>/</i><i>/</i></span>';
-function label([key, qtd, un]) {
+function addMeses(br, n) {
+  const [d, m, a] = br.split('/').map(Number);
+  const dt = new Date(a, m - 1 + n, d);
+  return `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}/${dt.getFullYear()}`;
+}
+const lote = br => { const [d, m, a] = br.split('/'); return `L${d}${m}${a.slice(2)}`; };
+function label([key, qtd, un, fab]) {
   const p = PROD[key];
   return `
   <div class="card" style="--c:${p.cor};--on:${p.on};--ink:${p.ink};--tint:${p.tint}">
@@ -182,9 +191,9 @@ function label([key, qtd, un]) {
       <div class="info">${p.info}</div>
       <div class="fields">
         <div class="frow">
-          <div class="field lote">Lote<span class="line"></span></div>
-          <div class="field">Congelado em${DATA}</div>
-          <div class="field">Consumir até${DATA}</div>
+          <div class="field lote">Lote<span class="line"><b>${lote(fab)}</b></span></div>
+          <div class="field">Fabricação<span class="line"><b>${fab}</b></span></div>
+          <div class="field">Validade<span class="line"><b>${addMeses(fab, VALIDADE_MESES)}</b></span></div>
         </div>
         <div class="frow"><div class="field">Embalado por<span class="line"></span></div></div>
       </div>
