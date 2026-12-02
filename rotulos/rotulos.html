@@ -15,84 +15,69 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  .page {
-    position: relative;
-    width: 210mm; height: 297mm;
-    page-break-after: always;
-    overflow: hidden;
-  }
+  .page { position: relative; width: 210mm; height: 297mm; page-break-after: always; overflow: hidden; }
   .page:last-child { page-break-after: auto; }
-  .slot {
-    position: absolute;
-    width: 99.1mm; height: 67.7mm;
-    padding: 1.6mm;
-  }
+  .slot { position: absolute; width: 99.1mm; height: 67.7mm; padding: 1.6mm; }
   .card {
     width: 100%; height: 100%;
-    border: 0.3mm solid var(--c);
-    border-radius: 3mm;
-    overflow: hidden;
-    display: flex; flex-direction: column;
-    background: #fff;
+    border: 0.3mm solid var(--c); border-radius: 3mm;
+    overflow: hidden; display: flex; flex-direction: column; background: #fff;
   }
 
-  /* Cabeçalho colorido */
+  /* Cabeçalho: denominação de venda */
   .head {
     background: var(--c); color: var(--on);
-    display: flex; align-items: center; gap: 2.6mm;
-    padding: 2.2mm 3.2mm;
-    height: 14.5mm; flex: none;
+    display: flex; align-items: center; gap: 2.4mm;
+    padding: 1.8mm 3.2mm; height: 12.6mm; flex: none;
   }
-  .head .ico {
-    width: 10mm; height: 10mm; flex: none;
-    border: 0.35mm solid currentColor; border-radius: 50%;
-    display: grid; place-items: center;
-  }
-  .head .ico svg { width: 6.6mm; height: 6.6mm; }
-  .head .name { font-weight: 800; font-size: 16pt; letter-spacing: 0.02em; line-height: 1; }
-  .head .sub  { font-weight: 500; font-size: 7.6pt; opacity: .92; margin-top: 1mm; letter-spacing: .01em; }
+  .head .ico { width: 8.6mm; height: 8.6mm; flex: none; border: 0.35mm solid currentColor; border-radius: 50%; display: grid; place-items: center; }
+  .head .ico svg { width: 5.8mm; height: 5.8mm; }
+  .head .name { font-weight: 800; font-size: 15.5pt; letter-spacing: 0.02em; line-height: 1; }
+  .head .sub  { font-weight: 500; font-size: 7.2pt; opacity: .92; margin-top: .9mm; letter-spacing: .01em; }
 
-  /* Corpo */
-  .body { flex: 1; display: flex; flex-direction: column; padding: 2.6mm 3.2mm 0; gap: 2.4mm; }
+  .body { flex: 1; display: flex; flex-direction: column; padding: 2mm 3.2mm 0; gap: 2mm; }
+
+  /* Quantidade + conservação */
   .row1 { display: flex; align-items: stretch; gap: 3mm; }
   .qty { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-  .qty .lbl { font-size: 7pt; font-weight: 700; letter-spacing: .08em; color: #57534e; }
-  .qty .val { font-size: 34pt; font-weight: 900; line-height: .95; color: var(--ink); letter-spacing: -0.01em; }
-  .qty .val small { font-size: 18pt; font-weight: 800; margin-left: .6mm; }
-
+  .qty .lbl { font-size: 6.6pt; font-weight: 700; letter-spacing: .07em; color: #57534e; }
+  .qty .val { font-size: 31pt; font-weight: 900; line-height: .95; color: var(--ink); letter-spacing: -0.01em; }
+  .qty .val small { font-size: 16pt; font-weight: 800; margin-left: .6mm; }
   .keep {
-    flex: none; width: 47mm;
+    flex: none; width: 46mm;
     border: 0.35mm solid #0369a1; border-radius: 2mm;
     background: #e0f2fe; color: #0c4a6e;
-    display: flex; align-items: center; gap: 1.8mm;
-    padding: 1.4mm 2mm;
+    display: flex; align-items: center; gap: 1.8mm; padding: 1.2mm 2mm;
   }
-  .keep svg { width: 7.5mm; height: 7.5mm; flex: none; }
-  .keep .t { font-size: 8.4pt; font-weight: 800; line-height: 1.12; letter-spacing: .01em; }
-  .keep .s { font-size: 6.8pt; font-weight: 600; margin-top: .5mm; color: #075985; }
+  .keep svg { width: 6.6mm; height: 6.6mm; flex: none; }
+  .keep .t { font-size: 8.2pt; font-weight: 800; line-height: 1.1; letter-spacing: .01em; }
+  .keep .s { font-size: 6.4pt; font-weight: 600; margin-top: .5mm; color: #075985; }
 
-  .info { font-size: 7.3pt; line-height: 1.38; color: #292524; }
+  /* Ingredientes, alergénios, instruções */
+  .info { font-size: 7.2pt; line-height: 1.36; color: #292524; }
   .info b { font-weight: 700; }
   .info .alert { font-weight: 800; color: #b91c1c; }
 
-  .fields { display: flex; gap: 3mm; margin-top: auto; padding-bottom: 2mm; }
-  .field { flex: 1; display: flex; align-items: flex-end; gap: 1.2mm; font-size: 7.2pt; font-weight: 700; color: #44403c; white-space: nowrap; }
-  .field .line { flex: 1; border-bottom: 0.25mm solid #78716c; height: 6.5mm; position: relative; }
-  .field .line i { position: absolute; bottom: .2mm; font-style: normal; font-weight: 400; color: #a8a29e; font-size: 9pt; }
-  .field .line i:nth-child(1) { left: 28%; }
-  .field .line i:nth-child(2) { left: 58%; }
+  /* Campos para preencher à mão */
+  .fields { margin-top: auto; padding-bottom: 1.6mm; display: flex; flex-direction: column; gap: 1mm; }
+  .frow { display: flex; gap: 2.4mm; }
+  .field { flex: 1; display: flex; align-items: flex-end; gap: 1mm; font-size: 6.8pt; font-weight: 700; color: #44403c; white-space: nowrap; }
+  .field.lote { flex: .62; }
+  .field .line { flex: 1; border-bottom: 0.25mm solid #78716c; height: 6mm; position: relative; }
+  .field .line i { position: absolute; bottom: .1mm; font-style: normal; font-weight: 400; color: #a8a29e; font-size: 8pt; }
+  .field .line i:nth-child(1) { left: 27%; }
+  .field .line i:nth-child(2) { left: 56%; }
 
   .foot {
-    flex: none; height: 5mm;
+    flex: none; height: 4.6mm;
     background: var(--tint); color: var(--ink);
     border-top: 0.25mm solid var(--c);
-    font-size: 6.3pt; font-weight: 800; letter-spacing: .06em;
+    font-size: 6pt; font-weight: 800; letter-spacing: .05em;
     display: flex; align-items: center; justify-content: center; gap: 1.6mm;
     text-transform: uppercase;
   }
   .foot .dot { width: 1mm; height: 1mm; border-radius: 50%; background: currentColor; opacity: .6; }
 
-  /* Pré-visualização na tela */
   @media screen {
     body { background: #e7e5e4; padding: 10mm 0; }
     .page { margin: 0 auto 10mm; background: #fff; box-shadow: 0 1mm 4mm rgba(0,0,0,.18); }
@@ -128,49 +113,38 @@ const ICON = {
   snow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/>
     <path d="m9.5 3.5 2.5 2 2.5-2M9.5 20.5l2.5-2 2.5 2M3.35 9.92l2.98-1.17-.48-3.17M20.65 14.08l-2.98 1.17.48 3.17M5.85 18.42l.48-3.17-2.98-1.17M20.65 9.92l-2.98-1.17.48-3.17"/>
-  </svg>`,
-  thermo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M14 14.8V4.5a2 2 0 0 0-4 0v10.3a4 4 0 1 0 4 0z"/>
-    <path d="M12 9v7.5"/><path d="M17.5 5h2.5M17.5 8.5h2.5M17.5 12h2.5"/>
   </svg>`
 };
 
 /* ===== PRODUTOS (edite aqui) ===== */
-const CONGELADO = { icon: 'snow', t: 'MANTER<br>CONGELADO', s: '-18 °C ou mais frio' };
-const REFRIG_OU_CONG = { icon: 'thermo', t: 'MANTER REFRIGERADO<br>OU CONGELADO', s: '0 a 5 °C  ·  -18 °C' };
+const CONSERVACAO = 'Após descongelação, não voltar a congelar. Depois de descongelado, manter refrigerado e consumir em até 24 h.';
+const RODAPE = ['Origem: Belém (PA) – Brasil', 'Sem valor comercial'];
 
 const PROD = {
   caranguejo: {
-    nome: 'MASSA DE CARANGUEJO', sub: 'Carne de caranguejo catada',
+    nome: 'MASSA DE CARANGUEJO', sub: 'Carne de caranguejo cozida · Cooked crab meat',
     cor: '#b91c1c', on: '#fff', ink: '#7f1d1d', tint: '#fef2f2', icon: 'crab',
-    medida: 'PESO LÍQUIDO', keep: CONGELADO,
-    info: `<b>Ingredientes:</b> carne de caranguejo. <span class="alert">ALÉRGICOS: CONTÉM CRUSTÁCEOS.</span><br>
-           Descongelar na geladeira. Após descongelada, consumir em até 24 h. Não recongelar.`,
-    foot: ['Produto perecível', 'Origem: Belém (PA) – Brasil']
+    medida: 'PESO LÍQUIDO',
+    info: `<b>Ingredientes:</b> carne de <b>caranguejo</b> cozida. <span class="alert">CONTÉM CRUSTÁCEOS.</span><br>${CONSERVACAO}`
   },
   acai: {
-    nome: 'AÇAÍ', sub: 'Polpa de açaí',
+    nome: 'AÇAÍ', sub: 'Polpa de açaí congelada · Frozen açaí pulp',
     cor: '#581c87', on: '#fff', ink: '#3b0764', tint: '#faf5ff', icon: 'acai',
-    medida: 'CONTEÚDO', keep: CONGELADO,
-    info: `<b>Ingredientes:</b> polpa de açaí.<br>
-           Descongelar na geladeira. Após descongelado, consumir em até 24 h. Não recongelar.`,
-    foot: ['Produto perecível', 'Origem: Belém (PA) – Brasil']
+    medida: 'CONTEÚDO LÍQUIDO',
+    info: `<b>Ingredientes:</b> polpa de açaí (<i>Euterpe oleracea</i>).<br>${CONSERVACAO}`
   },
   tucupi: {
-    nome: 'TUCUPI', sub: 'Caldo de mandioca',
+    nome: 'TUCUPI', sub: 'Caldo de mandioca · Cassava broth',
     cor: '#eab308', on: '#422006', ink: '#713f12', tint: '#fefce8', icon: 'bottle',
-    medida: 'CONTEÚDO', keep: CONGELADO,
-    info: `<b>Ingredientes:</b> tucupi (caldo extraído da mandioca).<br>
-           <span class="alert">FERVER ANTES DE CONSUMIR.</span> Agitar antes de usar. Depois de descongelado, manter na geladeira.`,
-    foot: ['Origem: Belém (PA) – Brasil', 'Manter a garrafa em pé']
+    medida: 'CONTEÚDO LÍQUIDO',
+    info: `<b>Ingredientes:</b> tucupi (caldo de mandioca, <i>Manihot esculenta</i>).<br>
+           <span class="alert">FERVER ANTES DE CONSUMIR.</span> Após descongelação, não voltar a congelar. Manter a garrafa em pé.`
   },
   jambu: {
-    nome: 'JAMBU', sub: 'Folhas e flores de jambu',
+    nome: 'JAMBU', sub: 'Folhas e flores de jambu · Paracress',
     cor: '#15803d', on: '#fff', ink: '#14532d', tint: '#f0fdf4', icon: 'leaf',
-    medida: 'PESO LÍQUIDO', keep: CONGELADO,
-    info: `<b>Ingredientes:</b> jambu.<br>
-           Descongelar na geladeira. Após descongelado, consumir em até 24 h. Não recongelar.`,
-    foot: ['Produto perecível', 'Origem: Belém (PA) – Brasil']
+    medida: 'PESO LÍQUIDO',
+    info: `<b>Ingredientes:</b> jambu (<i>Acmella oleracea</i>).<br>${CONSERVACAO}`
   }
 };
 
@@ -186,6 +160,7 @@ const ROTULOS = [
 /* ===== GRADE A4: 2 colunas x 4 linhas ===== */
 const GRID = { top: 13.1, left: 4.65, w: 99.1, h: 67.7, gapX: 2.5, gapY: 0, cols: 2, rows: 4 };
 
+const DATA = '<span class="line"><i>/</i><i>/</i></span>';
 function label([key, qtd, un]) {
   const p = PROD[key];
   return `
@@ -200,17 +175,21 @@ function label([key, qtd, un]) {
           <div class="lbl">${p.medida}</div>
           <div class="val">${qtd}<small>${un}</small></div>
         </div>
-        <div class="keep">${ICON[p.keep.icon]}
-          <div><div class="t">${p.keep.t}</div><div class="s">${p.keep.s}</div></div>
+        <div class="keep">${ICON.snow}
+          <div><div class="t">PRODUTO<br>CONGELADO</div><div class="s">Conservar a -18 °C ou inferior</div></div>
         </div>
       </div>
       <div class="info">${p.info}</div>
       <div class="fields">
-        <div class="field">Embalado em<span class="line"><i>/</i><i>/</i></span></div>
-        <div class="field">Validade<span class="line"><i>/</i><i>/</i></span></div>
+        <div class="frow">
+          <div class="field lote">Lote<span class="line"></span></div>
+          <div class="field">Congelado em${DATA}</div>
+          <div class="field">Consumir até${DATA}</div>
+        </div>
+        <div class="frow"><div class="field">Embalado por<span class="line"></span></div></div>
       </div>
     </div>
-    <div class="foot">${p.foot.map(s => `<span>${s}</span>`).join('<span class="dot"></span>')}</div>
+    <div class="foot">${RODAPE.map(s => `<span>${s}</span>`).join('<span class="dot"></span>')}</div>
   </div>`;
 }
 
